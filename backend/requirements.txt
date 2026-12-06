@@ -6,4 +6,4 @@ numpy>=1.26
 Werkzeug>=3.0
 PyJWT>=2.8
 requests>=2.31
-# Optional (engine uses numpy + scikit-learn only, no pandas required)
+gunicorn>=22.0.0
