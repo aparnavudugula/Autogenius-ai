@@ -1,3 +1,4 @@
+
 import os
 from flask import Flask
 from flask_cors import CORS
@@ -7,12 +8,27 @@ from app.models import db, User  # noqa: F401
 
 def create_app():
     app = Flask(__name__)
+
+    # Application configuration
     app.config.from_object("config.Config")
 
+    # CORS configuration
     CORS(app, resources={r"/api/*": {"origins": "*"}})
 
+    # Database initialization
     db.init_app(app)
 
+    # Health check route
+    @app.route("/", methods=["GET"])
+    def home():
+        return {
+            "status": "success",
+            "message": "AutoGenius AI Backend is Running!",
+            "application": "AutoGenius AI",
+            "version": "1.0"
+        }, 200
+
+    # Import blueprints
     from app.routes.auth import auth_bp
     from app.routes.vehicles import vehicles_bp
     from app.routes.recommendations import rec_bp
@@ -20,6 +36,7 @@ def create_app():
     from app.routes.favorites import fav_bp
     from app.routes.dashboard import dash_bp
 
+    # Register blueprints
     app.register_blueprint(auth_bp, url_prefix="/api/auth")
     app.register_blueprint(vehicles_bp, url_prefix="/api/vehicles")
     app.register_blueprint(rec_bp, url_prefix="/api/recommendations")
@@ -27,14 +44,17 @@ def create_app():
     app.register_blueprint(fav_bp, url_prefix="/api/favorites")
     app.register_blueprint(dash_bp, url_prefix="/api/dashboard")
 
+    # Initialize database and ML engine
     with app.app_context():
         from app.services.seed import seed_database
         db.create_all()
         seed_database()
+
         from app.ml.engine import RecommendationEngine
         app.engine = RecommendationEngine()
         app.engine.fit()
 
+    # Error handlers
     @app.errorhandler(404)
     def not_found(e):
         return {"success": False, "message": "Resource not found"}, 404
