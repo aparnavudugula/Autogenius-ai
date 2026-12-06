@@ -5,6 +5,23 @@ from flask_cors import CORS
 
 from app.models import db, User  # noqa: F401
 
+# Origins allowed to call the API. Override with the CORS_ORIGINS env var
+# (comma-separated) on Render if the frontend URL changes.
+DEFAULT_ORIGINS = [
+    "https://autogenius-ai.vercel.app",
+    "https://autogenius-ai.vercel.app/",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:4173",
+]
+
+
+def _allowed_origins():
+    env = os.environ.get("CORS_ORIGINS")
+    if env:
+        return [o.strip() for o in env.split(",") if o.strip()]
+    return DEFAULT_ORIGINS
+
 
 def create_app():
     app = Flask(__name__)
@@ -13,7 +30,7 @@ def create_app():
     app.config.from_object("config.Config")
 
     # CORS configuration
-    CORS(app, resources={r"/api/*": {"origins": "*"}})
+    CORS(app, resources={r"/api/*": {"origins": _allowed_origins()}}, supports_credentials=False)
 
     # Database initialization
     db.init_app(app)
