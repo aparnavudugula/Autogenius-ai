@@ -1,0 +1,54 @@
+vehicle_id,brand,model,vehicle_type,price,fuel_type,mileage,seating_capacity,max_speed,transmission,engine_capacity,maintenance_cost,usage_type,estimated,advantages,disadvantages
+1,Maruti Suzuki,Swift,Hatchback,649000,Petrol,22,5,165,Manual,1197,12000,City,Y,High fuel efficiency|Low maintenance|Great resale value|Compact for city,Basic safety features|Average highway stability
+2,Maruti Suzuki,Baleno,Hatchback,745000,Petrol,22.3,5,180,Automatic,1197,14000,Both,Y,Premium interior|Smooth automatic|Good mileage,Costlier than Swift|Light build quality
+3,Maruti Suzuki,Dzire,Sedan,690000,Petrol,24,5,165,Manual,1197,13000,Both,Y,Excellent mileage|Spacious boot|Reliable service network,Conservative styling|Modest power
+4,Maruti Suzuki,Alto K10,Hatchback,420000,Petrol,24.4,5,145,Manual,998,9000,City,Y,Very affordable|Best-in-class mileage|Easy to park,Cramped rear seat|Fewer features
+5,Maruti Suzuki,WagonR CNG,Hatchback,645000,CNG,33,5,150,Manual,998,10000,City,Y,Very low running cost|Spacious cabin|Dual fuel,Reduced boot space|Fewer CNG stations
+6,Maruti Suzuki,Brezza,SUV,849000,Petrol,17.4,5,180,Manual,1462,16000,Both,Y,Solid build|Good ground clearance|Feature loaded,Manual only in base|Average mileage
+7,Maruti Suzuki,Ertiga,SUV,985000,Petrol,20.5,7,175,Manual,1462,17000,Both,Y,7 seater|Frugal engine|Comfortable ride,Sluggish with full load|Basic interior plastics
+8,Maruti Suzuki,Grand Vitara,SUV,1180000,Hybrid,27.9,5,190,Automatic,1490,20000,Both,Y,Strong hybrid efficiency|Sunroof|Premium features,Higher price|Waiting period
+9,Hyundai,i20,Hatchback,745000,Petrol,21,5,180,Manual,1197,14000,City,Y,Premium hatch|Feature rich|Refined engine,Mileage below segment best|Service cost slightly high
+10,Hyundai,Grand i10 Nios,Hatchback,600000,Petrol,21,5,165,Manual,1197,11000,City,Y,Refined engine|Good features for price,Small boot|Average highway stability
+11,Hyundai,Verna,Sedan,1100000,Petrol,20,5,210,Automatic,1497,19000,Highway,Y,Powerful turbo engine|Premium styling|Advanced safety,Pricey top variants|Firm ride quality
+12,Hyundai,Creta,SUV,1150000,Petrol,17.4,5,195,Automatic,1497,20000,Both,Y,Sunroof and ADAS|Strong resale|Panoramic options,High price|Turbo petrol mileage low
+13,Hyundai,Venue,SUV,790000,Diesel,23.4,5,180,Manual,1493,17000,Both,Y,Great diesel mileage|Compact SUV stance,Diesel clatter|Slightly cramped rear
+14,Tata,Tiago,Hatchback,550000,Petrol,19,5,150,Manual,1199,10000,City,Y,4-star safety|Solid build,Engine could be peppier|Service network smaller
+15,Tata,Altroz,Hatchback,650000,Diesel,23.6,5,165,Manual,1497,15000,Both,Y,5-star safety|Diesel efficiency|Roomy cabin,Heavy car|Diesel variant pricey
+16,Tata,Nexon,SUV,830000,Petrol,17,5,180,Manual,1199,16000,Both,Y,5-star safety|High ground clearance|Sunroof options,Clunky gearbox|Average mileage for weight
+17,Tata,Harrier,SUV,1540000,Diesel,16.8,5,180,Manual,1956,25000,Highway,Y,Premium interior|Strong highway presence|Big diesel torque,Heavy|City mileage low
+18,Tata,Safari,SUV,1640000,Diesel,16.3,7,165,Manual,1956,26000,Highway,Y,7 seats|Commanding stance,Third row tight|Large turning radius
+19,Tata,Punch,SUV,620000,Petrol,18.8,5,150,Manual,1199,11000,City,Y,Compact micro SUV|5-star safety|High seating,Modest performance|Small boot
+20,Mahindra,Thar,SUV,1150000,Diesel,15.2,4,155,Manual,2184,22000,Highway,Y,Iconic design|4x4 capability|Strong diesel torque,Harsh ride|Rear seat comfort low
+21,Mahindra,XUV700,SUV,1420000,Diesel,16,7,180,Manual,2184,26000,Highway,Y,Feature packed|Powerful engines|ADAS,Long waiting period|Premium diesel maintenance
+22,Mahindra,Scorpio-N,SUV,1350000,Diesel,15,7,165,Manual,2184,24000,Highway,Y,Rugged ladder frame|7 seats|Strong presence,Stiff suspension|Large size for city
+23,Toyota,Glanza,Hatchback,690000,Petrol,22.3,5,165,Manual,1197,12000,City,Y,Toyota reliability|Good mileage,Rebadged Baleno|Dated interior
+24,Toyota,Innova Crysta,SUV,1950000,Diesel,13.7,7,170,Manual,2393,32000,Highway,Y,Bulletproof reliability|Spacious 7 seats,Expensive|Low mileage
+25,Toyota,Fortuner,SUV,3300000,Diesel,12.4,7,175,Automatic,2755,40000,Highway,Y,Status symbol|4x4 options|Huge presence,High price|High running cost
+26,Honda,City,Sedan,1150000,Petrol,18.4,5,180,Manual,1497,18000,Both,Y,Legendary reliability|Refined engine|Spacious cabin,Base variants sparse|Soft suspension
+27,Honda,Amaze,Sedan,720000,Petrol,18.6,5,160,Manual,1199,14000,City,Y,Compact sedan|Frugal engine|Comfortable rear,Bland styling|Smaller boot
+28,Kia,Seltos,SUV,1090000,Petrol,17,5,170,Manual,1497,19000,Both,Y,Feature loaded|Premium styling|Good ride,Diesel noise|Rival SUVs cheaper
+29,Kia,Sonet,SUV,780000,Diesel,24.1,5,170,Manual,1493,16000,Both,Y,Best-in-class diesel mileage|Panoramic sunroof option,Rear space tight|Diesel maintenance
+30,Renault,Kwid,Hatchback,470000,Petrol,22.3,5,150,Manual,999,9000,City,Y,Cheapest SUV-styled hatch|Light controls,Cabin noise|Basic safety
+31,Renault,Triber,SUV,640000,Petrol,19,7,150,Manual,999,12000,City,Y,Modular 7 seats|Low price,Underpowered with 7 aboard|Small engine
+32,Volkswagen,Polo,Hatchback,750000,Petrol,17.7,5,175,Manual,999,16000,City,Y,Tank-like build|Fun to drive|Premium feel,Dated platform|Mileage average
+33,Skoda,Slavia,Sedan,1120000,Petrol,19.5,5,190,Manual,999,20000,Highway,Y,1.0 TSI fun to drive|Big boot|Solid build,Service network limited|DRL halogen base
+34,Toyota,Camry Hybrid,Sedan,4600000,Hybrid,16,5,180,Automatic,2487,45000,Highway,Y,Self-charging hybrid|Limo comfort|Legendary reliability,Very expensive|Not engaging to drive
+35,Tata,Nexon EV,EV,1450000,Electric,312,5,150,Automatic,30,9000,City,Y,Zero tailpipe emissions|Low running cost|Feature packed,Charging infra gaps|Range drops on highway
+36,Tata,Tiago EV,EV,850000,Electric,250,4,120,Automatic,24,8000,City,Y,Affordable EV|City friendly|Compact,Cold weather range loss|4 seats
+37,MG,ZS EV,EV,2300000,Electric,419,5,140,Automatic,50,15000,Both,Y,419 km range|Spacious|Panoramic roof,High price|Charging time long on AC
+38,MG,Comet EV,EV,700000,Electric,230,4,100,Automatic,17,7000,City,Y,Cheapest car EV|Cute design|Tiny footprint,Only 4 seats|Small size on highways
+39,Mahindra,XUV400 EV,EV,1550000,Electric,456,5,150,Automatic,50,12000,Both,Y,456 km claimed range|5 seats|Fast DC charging,Size over size|Only 2 airbags base
+40,Ather,450X,Electric Scooter,130000,Electric,105,2,80,Automatic,3,4000,City,Y,Smart features|Ride quality|Fast charging network,Range limited|Premium price for scooter
+41,Ola Electric,S1 Pro,Electric Scooter,135000,Electric,120,2,90,Automatic,4,3500,City,Y,120 km range|Large boot|App integration,Build quality debates|Service network new
+42,TVS,iQube,Electric Scooter,115000,Electric,100,2,78,Automatic,3,3000,City,Y,Reliable brand|Silent operation,Conservative top speed|Basic display
+43,Hero,Splendor Plus,Bike,75000,Petrol,80,2,87,Manual,97,3000,Both,Y,80 kmpl mileage|Bulletproof engine|Cheap parts,Modest pickup|Drum brakes
+44,Honda,Shine,Bike,80000,Petrol,65,2,95,Manual,124,3200,City,Y,Refined engine|Comfortable seat,Nothing sporty|Basic features
+45,TVS,Apache RTR 160,Bike,120000,Petrol,50,2,120,Manual,160,5000,Both,Y,Sporty handling|Feature rich console,Firm ride|Vibrations at high revs
+46,Bajaj,Pulsar 150,Bike,125000,Petrol,50,2,120,Manual,150,5000,Both,Y,Proven engine|Good torque,Heavy for some|Dated styling
+47,Yamaha,FZ-S,Bike,130000,Petrol,48,2,115,Manual,149,5200,City,Y,Aggressive styling|LED headlamp,Average mileage|Firm suspension
+48,Royal Enfield,Classic 350,Bike,200000,Petrol,35,2,110,Manual,349,9000,Highway,Y,Iconic thump|Torquey engine|Timeless design,Heavy|Vibrations|Low mileage
+49,KTM,Duke 200,Bike,200000,Petrol,35,2,140,Manual,199,8500,Highway,Y,Aggressive performance|Light chassis,Hard seat|Low mileage
+50,TVS,Jupiter,Scooter,75000,Petrol,50,2,85,Automatic,110,3000,City,Y,Comfortable ride|Large underseat storage,Small wheels|Not for highways
+51,Honda,Activa 6G,Scooter,78000,Petrol,50,2,85,Automatic,110,3000,City,Y,Best-selling scooter|Reliable|Silent idle,Fuel cap under seat|No USB base
+52,Toyota,Urban Cruiser Hyryder,SUV,1030000,Hybrid,20.5,5,170,Manual,1490,18000,Both,Y,Strong hybrid option|Toyota reliability|Sunroof variants,Only one petrol-hybrid combo|Some features reserved for top trim
+53,Yamaha,MT-15,Bike,165000,Petrol,55,2,130,Manual,155,6000,Both,Y,155cc VVA engine|Aggressive hyper naked styling|LED projector,Small fuel tank|Firm ride for pillions
