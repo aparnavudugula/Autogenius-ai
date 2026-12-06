@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Sparkles, ArrowRight, Brain, Database, LineChart, ShieldCheck, Gauge, Zap, ChevronRight } from "lucide-react";
-import api from "../services/api";
+import api, { getErrorMessage } from "../services/api";
 import VehicleCard from "../components/VehicleCard.jsx";
 import Spinner from "../components/Spinner.jsx";
+import { useToast } from "../context/ToastContext.jsx";
 import { HERO_IMAGE, BANNER_IMAGE, BRANDS, getCategoryImage, FALLBACK_IMAGE } from "../services/images";
 
 const HOW = [
@@ -48,6 +49,7 @@ export default function Landing() {
   const [loading, setLoading] = useState(true);
   const [compare, setCompare] = useState([]);
   const [counts, setCounts] = useState({});
+  const { toast } = useToast();
 
   useEffect(() => {
     api
@@ -58,7 +60,7 @@ export default function Landing() {
         r.data.vehicles.forEach((v) => (c[v.vehicle_type] = (c[v.vehicle_type] || 0) + 1));
         setCounts(c);
       })
-      .catch(() => {})
+      .catch((err) => toast(getErrorMessage(err, "Could not load vehicles"), "error"))
       .finally(() => setLoading(false));
   }, []);
 

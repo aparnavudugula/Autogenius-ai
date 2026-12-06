@@ -1,6 +1,7 @@
 
 import os
-from flask import Flask
+import traceback
+from flask import Flask, request
 from flask_cors import CORS
 
 from app.models import db, User  # noqa: F401
@@ -74,10 +75,15 @@ def create_app():
     # Error handlers
     @app.errorhandler(404)
     def not_found(e):
+        app.logger.warning("404 %s %s (referrer: %s)",
+                           request.method, request.path, request.referrer)
         return {"success": False, "message": "Resource not found"}, 404
 
     @app.errorhandler(500)
     def server_error(e):
+        app.logger.error("unhandled server error on %s %s:\n%s",
+                         request.method, request.path,
+                         traceback.format_exc())
         return {"success": False, "message": "Internal server error"}, 500
 
     return app

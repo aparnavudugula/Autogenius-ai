@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Car, LogIn } from "lucide-react";
 import { useAuth } from "../context/AuthContext.jsx";
+import { getErrorMessage } from "../services/api";
 import { useToast } from "../context/ToastContext.jsx";
 
 export default function Login() {
@@ -20,7 +21,7 @@ export default function Login() {
       toast(`Welcome back, ${u.name}!`, "success");
       nav(u.role === "admin" ? "/admin" : "/dashboard");
     } catch (err) {
-      toast(err.response?.data?.message || "Login failed", "error");
+      toast(getErrorMessage(err, "Login failed"), "error");
     } finally {
       setBusy(false);
     }

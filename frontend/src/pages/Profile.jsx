@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Mail, Shield, Heart, Trash2, Brain, User2 } from "lucide-react";
-import api, { fmtPrice } from "../services/api";
+import api, { fmtPrice, getErrorMessage } from "../services/api";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useToast } from "../context/ToastContext.jsx";
 import Spinner from "../components/Spinner.jsx";
@@ -15,8 +15,10 @@ export default function Profile() {
   const { toast } = useToast();
 
   useEffect(() => {
-    api.get("/favorites").then((r) => setFavs(r.data.favorites));
-    api.get("/recommendations/history").then((r) => setHistory(r.data.history));
+    api.get("/favorites").then((r) => setFavs(r.data.favorites))
+      .catch((err) => { setFavs([]); toast(getErrorMessage(err, "Could not load favourites"), "error"); });
+    api.get("/recommendations/history").then((r) => setHistory(r.data.history))
+      .catch(() => setHistory([]));
   }, []);
 
   if (!user) return null;
@@ -26,8 +28,8 @@ export default function Profile() {
       await api.delete(`/favorites/${id}`);
       setFavs((f) => f.filter((x) => x.id !== id));
       toast(`${model} removed`, "success");
-    } catch {
-      toast("Could not remove", "error");
+    } catch (err) {
+      toast(getErrorMessage(err, "Could not remove"), "error");
     }
   };
 

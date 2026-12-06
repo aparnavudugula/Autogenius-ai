@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { UserPlus } from "lucide-react";
 import { useAuth } from "../context/AuthContext.jsx";
+import { getErrorMessage } from "../services/api";
 import { useToast } from "../context/ToastContext.jsx";
 
 export default function Register() {
@@ -28,7 +29,7 @@ export default function Register() {
       toast("Account created. Welcome to AutoGenius AI!", "success");
       nav("/dashboard");
     } catch (err) {
-      toast(err.response?.data?.message || "Registration failed", "error");
+      toast(getErrorMessage(err, "Registration failed"), "error");
     } finally {
       setBusy(false);
     }

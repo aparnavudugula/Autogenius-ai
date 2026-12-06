@@ -1,5 +1,6 @@
 import json
 import os
+import traceback
 import requests as http
 from flask import Blueprint, request, current_app
 from app.models import db, Recommendation
@@ -18,15 +19,22 @@ VALID = {
 @rec_bp.route("", methods=["POST"])
 def create_recommendation():
     data = request.get_json(silent=True) or {}
+    current_app.logger.info("recommendation request from %s: %s",
+                            request.remote_addr, json.dumps(data, default=str))
     try:
         bmin = float(data.get("budget_min") or 0)
         bmax = float(data.get("budget_max") or 0)
     except (TypeError, ValueError):
+        current_app.logger.warning("recommendation rejected: non-numeric budget %r/%r",
+                                   data.get("budget_min"), data.get("budget_max"))
         return {"success": False, "message": "Budget values must be numeric"}, 400
     if bmin < 0 or bmax <= 0 or bmax < bmin:
+        current_app.logger.warning("recommendation rejected: invalid budget %s-%s", bmin, bmax)
         return {"success": False, "message": "Invalid budget range"}, 400
     for field, allowed in VALID.items():
         if data.get(field) and data[field] not in allowed:
+            current_app.logger.warning("recommendation rejected: %s=%r not in %s",
+                                        field, data.get(field), allowed)
             return {"success": False,
                     "message": f"{field} must be one of {allowed}"}, 400
     if data.get("seating_capacity") and not 1 <= int(data["seating_capacity"]) <= 8:
@@ -35,21 +43,35 @@ def create_recommendation():
     try:
         payload = current_app.engine.recommend(data, top_n=5)
     except ValueError as e:
+        current_app.logger.warning("recommendation engine rejected input: %s", e)
         return {"success": False, "message": str(e)}, 400
+    except Exception:
+        current_app.logger.error("recommendation engine crashed:\n%s",
+                                 traceback.format_exc())
+        return {"success": False,
+                "message": "The recommendation engine failed while processing your "
+                           "preferences. Please try again."}, 500
 
     # optional AI explanation with rule-based fallback
     payload["ai_explanation"] = _ai_explanation(data, payload["results"])
 
-    # save history if logged in
+    # save history if logged in (must never break the recommendation itself)
     user = get_current_user()
     if user:
-        rec = Recommendation(
-            user_id=user.id,
-            preferences=json.dumps(data),
-            results=json.dumps(payload["results"]))
-        db.session.add(rec)
-        db.session.commit()
+        try:
+            rec = Recommendation(
+                user_id=user.id,
+                preferences=json.dumps(data),
+                results=json.dumps(payload["results"]))
+            db.session.add(rec)
+            db.session.commit()
+        except Exception:
+            current_app.logger.error("failed to save recommendation history:\n%s",
+                                     traceback.format_exc())
+            db.session.rollback()
 
+    current_app.logger.info("recommendation delivered: %d results, budget_relaxed=%s",
+                             len(payload["results"]), payload.get("budget_relaxed"))
     return {"success": True, **payload}
 
 

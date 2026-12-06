@@ -2,8 +2,9 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Car, Heart, History, Sparkles, ArrowRight, Brain } from "lucide-react";
-import api, { fmtPrice } from "../services/api";
+import api, { fmtPrice, getErrorMessage } from "../services/api";
 import { useAuth } from "../context/AuthContext.jsx";
+import { useToast } from "../context/ToastContext.jsx";
 import Spinner from "../components/Spinner.jsx";
 import EmptyState from "../components/EmptyState.jsx";
 import { PERFORMANCE_IMAGE, FALLBACK_IMAGE } from "../services/images";
@@ -21,15 +22,29 @@ function StatCard({ icon, label, value, delay }) {
 
 export default function Dashboard() {
   const { user } = useAuth();
+  const { toast } = useToast();
   const [stats, setStats] = useState(null);
+  const [loadError, setLoadError] = useState(null);
   const [recent, setRecent] = useState([]);
   const [favCount, setFavCount] = useState(0);
 
   useEffect(() => {
-    api.get("/dashboard/stats").then((r) => setStats(r.data.stats));
+    api.get("/dashboard/stats").then((r) => setStats(r.data.stats))
+      .catch((err) => {
+        setLoadError(getErrorMessage(err, "Could not load dashboard"));
+      });
     api.get("/recommendations/history").then((r) => setRecent(r.data.history.slice(0, 5))).catch(() => {});
     api.get("/favorites").then((r) => setFavCount(r.data.favorites.length)).catch(() => {});
   }, []);
+
+  if (loadError) {
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-20">
+        <EmptyState title="Dashboard unavailable" hint={loadError}
+          action={<Link to="/recommend" className="btn-primary">Continue browsing</Link>} />
+      </div>
+    );
+  }
 
   if (!stats) return <Spinner label="Loading dashboard" />;
 

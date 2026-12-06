@@ -173,7 +173,12 @@ class RecommendationEngine:
         if not cand:
             cand = [v for v in self.vehicles if v.price <= bmax * 1.10]
         if not cand:
-            raise ValueError("No vehicles match your budget range")
+            # Nothing fits or nearly fits the budget: degrade gracefully to
+            # the five most affordable vehicles instead of failing the request.
+            cand = sorted(self.vehicles, key=lambda v: v.price)[:5]
+            budget_relaxed = True
+        else:
+            budget_relaxed = False
 
         def keep(feat, want, current):
             if not want:
@@ -238,23 +243,28 @@ class RecommendationEngine:
             r["match_score"] = round(55 + ((r["_final"] - lo) / (hi - lo if hi > lo else 1)) * 44, 1)
             r["knn_similarity"] = round(r["_knn"], 3)
             r["knn_distance"] = round(r["_dist"], 3)
-            r["reasons"] = self._reasons(r, prefs, bmin, bmax)
+            r["reasons"] = self._reasons(r, prefs, bmin, bmax, budget_relaxed)
         results.sort(key=lambda r: r["match_score"], reverse=True)
         results = results[:top_n]
         for r in results:
             r.pop("_final"), r.pop("_knn"), r.pop("_dist")
 
         return {"results": results, "highlights": self._highlights(results),
+                "budget_relaxed": budget_relaxed,
                 "engine": "KNN (euclidean, scikit-learn) + weighted constraints"}
 
     # ---------- rule-based explanations (AI fallback) ----------
-    def _reasons(self, r, prefs, bmin, bmax):
+    def _reasons(self, r, prefs, bmin, bmax, budget_relaxed=False):
         reasons = []
         price = r["price"]
         if price <= bmax and price >= bmin:
             reasons.append(f"Fits your budget (₹{price:,.0f} is within your range)")
         elif price <= bmax * 1.05:
             reasons.append("Slightly stretches your budget but ranks high on your other criteria")
+        elif budget_relaxed:
+            reasons.append(
+                f"Nothing in the dataset fits a ₹{bmax:,.0f} budget — this is one of the most "
+                f"affordable options available (₹{price:,.0f})")
         exp = prefs.get("expected_mileage")
         if exp and r["mileage"] >= float(exp):
             unit = "km/charge" if r["fuel_type"] == "Electric" else "km/l"

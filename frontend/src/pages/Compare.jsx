@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Trophy, Crown, X, Scale } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Cell } from "recharts";
-import api, { fmtPrice, fuelUnit } from "../services/api";
+import api, { fmtPrice, fuelUnit, getErrorMessage } from "../services/api";
 import Spinner from "../components/Spinner.jsx";
 import EmptyState from "../components/EmptyState.jsx";
 import VehicleImage from "../components/VehicleImage.jsx";
@@ -27,6 +27,9 @@ export default function Compare() {
         // preselect a sensible default trio
         setSelected(r.data.vehicles.filter((v) => [16, 12, 35].includes(v.id)));
       }
+    }).catch((err) => {
+      toast(getErrorMessage(err, "Could not load vehicles"), "error");
+      setLoading(false);
     }).finally(() => setLoading(false));
   }, []);
 
@@ -34,7 +37,7 @@ export default function Compare() {
     if (selected.length >= 2 && selected.length <= 3) {
       api.post("/compare", { vehicle_ids: selected.map((v) => v.id) })
         .then((r) => setData(r.data))
-        .catch(() => toast("Comparison failed", "error"));
+        .catch((err) => toast(getErrorMessage(err, "Comparison failed"), "error"));
     } else {
       setData(null);
     }

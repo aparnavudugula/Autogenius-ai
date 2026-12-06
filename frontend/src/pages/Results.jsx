@@ -74,6 +74,14 @@ export default function Results() {
         </div>
       </div>
 
+      {/* budget note */}
+      {data.budget_relaxed && (
+        <div className="mb-6 rounded-xl border border-amber-400/30 bg-amber-400/10 p-4 text-sm text-amber-300">
+          No vehicle in our dataset fits that budget, so we are showing the most affordable
+          options available instead. The cheapest vehicle starts at ₹75,000.
+        </div>
+      )}
+
       {/* AI explanation */}
       <div className="card mb-8 border-accent/20 p-5">
         <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-accent">

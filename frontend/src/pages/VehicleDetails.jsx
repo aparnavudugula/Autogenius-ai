@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, ThumbsUp, ThumbsDown, Heart, Gauge, Users, Zap, Wrench, Fuel, Cog, BadgeIndianRupee, Info } from "lucide-react";
-import api, { fmtPrice, fuelUnit } from "../services/api";
+import api, { fmtPrice, fuelUnit, getErrorMessage } from "../services/api";
 import { useToast } from "../context/ToastContext.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import Spinner from "../components/Spinner.jsx";
@@ -12,15 +12,17 @@ import VehicleImage from "../components/VehicleImage.jsx";
 export default function VehicleDetails() {
   const { id } = useParams();
   const [v, setV] = useState(null);
-  const [notFound, setNotFound] = useState(false);
+  const [error, setError] = useState(null);
   const { toast } = useToast();
   const { user } = useAuth();
 
   useEffect(() => {
-    api.get(`/vehicles/${id}`).then((r) => setV(r.data.vehicle)).catch(() => setNotFound(true));
+    setV(null);
+    setError(null);
+    api.get(`/vehicles/${id}`).then((r) => setV(r.data.vehicle)).catch((err) => setError(getErrorMessage(err, "Could not load vehicle")));
   }, [id]);
 
-  if (notFound) return <div className="mx-auto max-w-3xl px-4 py-20"><EmptyState title="Vehicle not found" hint="It may have been removed from the dataset." /></div>;
+  if (error) return <div className="mx-auto max-w-3xl px-4 py-20"><EmptyState title="Could not load vehicle" hint={error} /></div>;
   if (!v) return <Spinner label="Loading vehicle" />;
 
   const specs = [
@@ -44,7 +46,7 @@ export default function VehicleDetails() {
       await api.post("/favorites", { vehicle_id: v.id });
       toast(`${v.model} saved to favourites`, "success");
     } catch (e) {
-      toast(e.response?.data?.message || "Could not save", "error");
+      toast(getErrorMessage(e, "Could not save"), "error");
     }
   };
 

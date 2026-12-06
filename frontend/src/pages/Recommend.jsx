@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Sparkles, IndianRupee, Gauge, Users, Fuel, Settings2, Building2, Wrench, Compass } from "lucide-react";
-import api, { fmtPrice } from "../services/api";
+import api, { fmtPrice, getErrorMessage } from "../services/api";
 import { useToast } from "../context/ToastContext.jsx";
 import Spinner from "../components/Spinner.jsx";
 
@@ -53,6 +53,7 @@ export default function Recommend() {
   const [step, setStep] = useState(0);
   const [form, setForm] = useState(DEFAULTS);
   const [busy, setBusy] = useState(false);
+  const [apiError, setApiError] = useState(null);
   const nav = useNavigate();
   const { toast } = useToast();
 
@@ -68,6 +69,7 @@ export default function Recommend() {
 
   const submit = async () => {
     setBusy(true);
+    setApiError(null);
     try {
       const r = await api.post("/recommendations", {
         ...form,
@@ -81,7 +83,9 @@ export default function Recommend() {
       toast("Recommendations ready", "success");
       nav("/results");
     } catch (err) {
-      toast(err.response?.data?.message || "Recommendation failed", "error");
+      const msg = getErrorMessage(err, "Recommendation failed");
+      setApiError(msg);
+      toast(msg, "error");
     } finally {
       setBusy(false);
     }
@@ -202,6 +206,12 @@ export default function Recommend() {
         )}
       </motion.div>
       </AnimatePresence>
+
+      {apiError && (
+        <div className="mt-6 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-300">
+          {apiError}
+        </div>
+      )}
 
       <div className="mt-6 flex justify-between">
         <button onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0} className="btn-ghost">

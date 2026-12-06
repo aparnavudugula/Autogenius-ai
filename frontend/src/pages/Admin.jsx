@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Plus, Pencil, Trash2, X, Users, Car, Brain, Heart } from "lucide-react";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from "recharts";
-import api, { fmtPrice } from "../services/api";
+import api, { fmtPrice, getErrorMessage } from "../services/api";
 import { useToast } from "../context/ToastContext.jsx";
 import Spinner from "../components/Spinner.jsx";
 import VehicleImage from "../components/VehicleImage.jsx";
@@ -17,6 +17,7 @@ const PIE_COLORS = ["#2f6bff", "#22d3ee", "#f472b6", "#f59e0b", "#34d399", "#a78
 
 export default function Admin() {
   const [stats, setStats] = useState(null);
+  const [loadError, setLoadError] = useState(null);
   const [vehicles, setVehicles] = useState([]);
   const [form, setForm] = useState(EMPTY_FORM);
   const [editingId, setEditingId] = useState(null);
@@ -25,12 +26,24 @@ export default function Admin() {
   const { toast } = useToast();
 
   const load = () => {
-    api.get("/dashboard/stats").then((r) => setStats(r.data.stats));
-    api.get("/vehicles").then((r) => setVehicles(r.data.vehicles));
+    api.get("/dashboard/stats").then((r) => setStats(r.data.stats))
+      .catch((err) => setLoadError(getErrorMessage(err, "Could not load admin data")));
+    api.get("/vehicles").then((r) => setVehicles(r.data.vehicles))
+      .catch((err) => toast(getErrorMessage(err, "Could not load vehicles"), "error"));
   };
   useEffect(load, []);
 
-  if (!stats) return <Spinner label="Loading admin data" />;
+  if (!stats) {
+    return loadError ? (
+      <div className="mx-auto max-w-3xl px-4 py-20 text-center">
+        <h1 className="font-display text-2xl font-extrabold">Admin data unavailable</h1>
+        <p className="mt-2 text-sm text-slate-400">{loadError}</p>
+        <button className="btn-primary mt-6" onClick={load}>Retry</button>
+      </div>
+    ) : (
+      <Spinner label="Loading admin data" />
+    );
+  }
 
   const openNew = () => { setForm(EMPTY_FORM); setEditingId(null); setShowForm(true); };
   const openEdit = (v) => {
@@ -68,8 +81,8 @@ export default function Admin() {
       await api.delete(`/vehicles/${v.id}`);
       toast("Vehicle deleted", "success");
       load();
-    } catch {
-      toast("Delete failed", "error");
+    } catch (err) {
+      toast(getErrorMessage(err, "Delete failed"), "error");
     }
   };
 
